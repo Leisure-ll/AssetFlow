@@ -1,0 +1,3 @@
+package com.assetflow.api;
+import com.assetflow.domain.Approval; import com.assetflow.service.AssetService; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/approvals") public class ApprovalController {private final AssetService service; public ApprovalController(AssetService s){service=s;} @GetMapping public Collection<Approval> list(){return service.approvals();} @PostMapping("/{id}/decision") public Approval decision(@PathVariable String id,@RequestParam boolean approved,@RequestParam(defaultValue="admin") String approver){return service.approve(id,approver,approved);}}

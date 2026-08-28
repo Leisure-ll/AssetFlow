@@ -1,0 +1,3 @@
+package com.assetflow.domain;
+import java.time.Instant;
+public class InventoryRecord { private String id; private String assetId; private String operator; private String result; private String remark; private Instant checkedAt=Instant.now(); public String getId(){return id;} public void setId(String v){id=v;} public String getAssetId(){return assetId;} public void setAssetId(String v){assetId=v;} public String getOperator(){return operator;} public void setOperator(String v){operator=v;} public String getResult(){return result;} public void setResult(String v){result=v;} public String getRemark(){return remark;} public void setRemark(String v){remark=v;} public Instant getCheckedAt(){return checkedAt;} }

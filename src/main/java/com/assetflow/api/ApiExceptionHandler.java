@@ -1,0 +1,3 @@
+package com.assetflow.api;
+import org.springframework.http.*; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestControllerAdvice public class ApiExceptionHandler { @ExceptionHandler(NoSuchElementException.class) ResponseEntity<Map<String,String>> notFound(Exception e){return response(HttpStatus.NOT_FOUND,e.getMessage());} @ExceptionHandler({IllegalArgumentException.class,IllegalStateException.class}) ResponseEntity<Map<String,String>> bad(Exception e){return response(HttpStatus.BAD_REQUEST,e.getMessage());} private ResponseEntity<Map<String,String>> response(HttpStatus s,String m){Map<String,String> r=new HashMap<>();r.put("error",m);return ResponseEntity.status(s).body(r);} }

@@ -1,0 +1,3 @@
+package com.assetflow;
+import com.assetflow.domain.Asset; import com.assetflow.service.AssetService; import org.springframework.boot.CommandLineRunner; import org.springframework.context.annotation.Bean; import java.math.BigDecimal;
+@org.springframework.context.annotation.Configuration public class DemoDataConfig { @Bean CommandLineRunner demo(AssetService service){return args->{if(service.list(null).isEmpty()){Asset a=new Asset();a.setAssetCode("AF-DEMO-001");a.setName("演示笔记本电脑");a.setCategory("IT设备");a.setOriginalValue(new BigDecimal("7999.00"));a.setDepartment("研发中心");a.setOwner("张三");service.create(a);}};} }
